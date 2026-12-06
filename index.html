@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>낙동 파크골프</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b6e2f">
+<meta name="apple-mobile-web-app-title" content="낙동 파크골프">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<script>
+  var APP_URL = 'https://script.google.com/macros/s/AKfycbyiXpu9ijZhYESynGXKZnMQMLyzwvygPTiFl1MCp_KzzuTr44tNpe9nZhL35vTZA3It/exec';
+  // 홈 화면 아이콘으로 실행된 경우(standalone)와 카톡 인앱 브라우저에서는 곧바로 앱으로 이동
+  // (카톡 브라우저에서는 홈 화면 추가가 안 되므로 안내를 건너뛴다)
+  var standalone = (window.navigator.standalone === true) ||
+    (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+  var inKakao = /KAKAOTALK/i.test(navigator.userAgent || '');
+  if (standalone || inKakao) location.replace(APP_URL);
+</script>
+<style>
+  body { font-family: -apple-system, "Malgun Gothic", sans-serif; margin: 0; background: #f7f7f5; color: #222; text-align: center; padding: 48px 20px; }
+  img.icon { width: 120px; height: 120px; border-radius: 26px; box-shadow: 0 4px 16px rgba(0,0,0,.18); }
+  h1 { font-size: 24px; margin: 18px 0 6px; }
+  p { color: #555; line-height: 1.55; }
+  a.btn { display: inline-block; margin: 18px 0 8px; background: #1a73e8; color: #fff; font-weight: 700; font-size: 19px; padding: 15px 42px; border-radius: 12px; text-decoration: none; }
+  .howto { background: #fff; border: 1px solid #ddd; border-radius: 12px; padding: 14px 16px; margin: 26px auto 0; max-width: 420px; text-align: left; font-size: 15px; }
+  .howto b { display: block; margin-bottom: 6px; }
+</style>
+</head>
+<body>
+<img class="icon" src="icon-512.png" alt="낙동 파크골프">
+<h1>🏌️ 낙동 파크골프</h1>
+<p>대회 점수 조회 앱입니다.</p>
+<a class="btn" href="https://script.google.com/macros/s/AKfycbyiXpu9ijZhYESynGXKZnMQMLyzwvygPTiFl1MCp_KzzuTr44tNpe9nZhL35vTZA3It/exec">앱 열기</a>
+<div class="howto">
+  <b>📱 홈 화면에 아이콘 만들기 (선택)</b>
+  아이폰(사파리): 공유 버튼 → "홈 화면에 추가"<br>
+  안드로이드(크롬): 메뉴(⋮) → "홈 화면에 추가"<br>
+  만들어 둔 아이콘을 누르면 바로 앱으로 이동합니다.<br>
+  아이콘을 안 만드셔도 됩니다. 카톡에서 링크를 누르면 바로 열려요.
+</div>
+</body>
+</html>
