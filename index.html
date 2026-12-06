@@ -14,7 +14,6 @@
 <style>
   html, body { margin: 0; padding: 0; height: 100%; background: #f7f7f5; font-family: -apple-system, "Malgun Gothic", sans-serif; }
   iframe.app { position: fixed; inset: 0; width: 100%; height: 100%; height: 100dvh; border: 0; display: block; }
-  .fallback { text-align: center; padding: 40px 20px; color: #555; }
   #loading { position: fixed; inset: 0; z-index: 5; background: #f7f7f5; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: opacity .35s; }
   .helpbtn { position: fixed; right: 14px; bottom: 14px; z-index: 10; background: #0b6e2f; color: #fff; border: 0; border-radius: 999px; padding: 11px 16px; font-size: 15px; font-weight: 700; box-shadow: 0 3px 10px rgba(0,0,0,.3); cursor: pointer; }
   .overlay { position: fixed; inset: 0; z-index: 20; background: rgba(0,0,0,.45); display: none; align-items: center; justify-content: center; padding: 20px; }
@@ -30,9 +29,9 @@
   <img src="icon-192.png" width="76" height="76" alt="">
   <div style="font-size:20px; font-weight:700; margin-top:12px; color:#222;">낙동 파크골프</div>
   <div style="color:#666; margin-top:6px; font-size:16px;">여는 중이에요. 잠시만 기다려 주세요…</div>
+  <div id="loading-slow" style="display:none; margin-top:18px; color:#666; font-size:15px; line-height:1.6;">앱이 늦게 뜨고 있어요.<br><a href="https://script.google.com/macros/s/AKfycbyiXpu9ijZhYESynGXKZnMQMLyzwvygPTiFl1MCp_KzzuTr44tNpe9nZhL35vTZA3It/exec" style="color:#1a73e8; font-weight:700;">여기를 눌러서 열어보세요</a></div>
 </div>
 <iframe class="app" src="https://script.google.com/macros/s/AKfycbyiXpu9ijZhYESynGXKZnMQMLyzwvygPTiFl1MCp_KzzuTr44tNpe9nZhL35vTZA3It/exec" title="낙동 파크골프" onload="hideLoading()"></iframe>
-<div class="fallback">앱이 자동으로 안 보이면 <a href="https://script.google.com/macros/s/AKfycbyiXpu9ijZhYESynGXKZnMQMLyzwvygPTiFl1MCp_KzzuTr44tNpe9nZhL35vTZA3It/exec">여기를 눌러주세요</a>.</div>
 <button class="helpbtn" id="helpbtn" onclick="openHelp()">📱 홈 화면에 추가</button>
 <div class="overlay" id="help" onclick="if(event.target===this)this.classList.remove('open')">
   <div class="sheet">
@@ -56,7 +55,12 @@
   </div>
 </div>
 <script>
+  var loadTimer = setTimeout(function() {
+    var s = document.getElementById('loading-slow');
+    if (s) s.style.display = 'block';
+  }, 10000);
   function hideLoading() {
+    clearTimeout(loadTimer);
     var l = document.getElementById('loading');
     if (!l) return;
     l.style.opacity = '0';
