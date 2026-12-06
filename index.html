@@ -21,12 +21,13 @@
   .sheet { background: #fff; border-radius: 14px; max-width: 420px; width: 100%; padding: 20px; color: #222; line-height: 1.6; font-size: 16px; }
   .sheet b.title { display: block; font-size: 18px; margin-bottom: 8px; }
   .sheet .close { display: block; width: 100%; margin-top: 14px; background: #1a73e8; color: #fff; border: 0; border-radius: 10px; padding: 12px; font-size: 16px; font-weight: 700; cursor: pointer; }
+  .sheet .close.alt { background: #eee; color: #333; margin-top: 8px; }
 </style>
 </head>
 <body>
 <iframe class="app" src="https://script.google.com/macros/s/AKfycbyiXpu9ijZhYESynGXKZnMQMLyzwvygPTiFl1MCp_KzzuTr44tNpe9nZhL35vTZA3It/exec" title="낙동 파크골프"></iframe>
 <div class="fallback">앱이 자동으로 안 보이면 <a href="https://script.google.com/macros/s/AKfycbyiXpu9ijZhYESynGXKZnMQMLyzwvygPTiFl1MCp_KzzuTr44tNpe9nZhL35vTZA3It/exec">여기를 눌러주세요</a>.</div>
-<button class="helpbtn" onclick="document.getElementById('help').classList.add('open')">📱 홈 화면에 추가</button>
+<button class="helpbtn" id="helpbtn" onclick="document.getElementById('help').classList.add('open')">📱 홈 화면에 추가</button>
 <div class="overlay" id="help" onclick="if(event.target===this)this.classList.remove('open')">
   <div class="sheet">
     <b class="title">📱 휴대폰 첫 화면에 앱처럼 추가하기</b>
@@ -35,7 +36,25 @@
     이렇게 하면 휴대폰 첫 화면에 '낙동 파크골프' 버튼이 생겨요. 다음부터는 카톡에서 찾지 말고 그 버튼을 누르세요.<br>
     ⚠️ 카톡 안에서 열었을 때는 이 방법이 안 돼요. 링크를 사파리/크롬으로 열어서 해주세요.
     <button class="close" onclick="document.getElementById('help').classList.remove('open')">닫기</button>
+    <button class="close alt" onclick="hideHelpForever()">다음부터 이 버튼 안 보기</button>
   </div>
 </div>
+<script>
+  function hideHelpForever() {
+    try { localStorage.setItem('hideHelpBtn', '1'); } catch (e) {}
+    var b = document.getElementById('helpbtn');
+    if (b) b.style.display = 'none';
+    document.getElementById('help').classList.remove('open');
+  }
+  (function() {
+    var standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+    var dismissed = false;
+    try { dismissed = localStorage.getItem('hideHelpBtn') === '1'; } catch (e) {}
+    if (standalone || dismissed) {
+      var b = document.getElementById('helpbtn');
+      if (b) b.style.display = 'none';
+    }
+  })();
+</script>
 </body>
 </html>
