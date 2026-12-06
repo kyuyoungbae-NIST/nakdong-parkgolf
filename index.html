@@ -51,6 +51,9 @@
   }
   (function() {
     var standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+    try {
+      if (new URLSearchParams(location.search).has('show')) localStorage.removeItem('hideHelpBtn');
+    } catch (e) {}
     var dismissed = false;
     try { dismissed = localStorage.getItem('hideHelpBtn') === '1'; } catch (e) {}
     if (standalone || dismissed) {
