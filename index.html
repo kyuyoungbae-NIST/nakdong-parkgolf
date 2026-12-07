@@ -21,7 +21,7 @@
   .helpbtn { flex: 0 0 auto; background: #fff; color: #0b6e2f; border: 0; border-radius: 999px; padding: 7px 12px; font-size: 14px; font-weight: 700; cursor: pointer; white-space: nowrap; }
   .overlay { position: fixed; inset: 0; z-index: 20; background: rgba(0,0,0,.45); display: none; align-items: center; justify-content: center; padding: 20px; }
   .overlay.open { display: flex; }
-  .sheet { background: #fff; border-radius: 14px; max-width: 420px; width: 100%; padding: 20px; color: #222; line-height: 1.6; font-size: 16px; }
+  .sheet { background: #fff; border-radius: 14px; max-width: 420px; width: 100%; padding: 20px; color: #222; line-height: 1.6; font-size: 16px; max-height: calc(100dvh - 40px); overflow-y: auto; -webkit-overflow-scrolling: touch; }
   .sheet b.title { display: block; font-size: 18px; margin-bottom: 8px; }
   .sheet .close { display: block; width: 100%; margin-top: 14px; background: #1a73e8; color: #fff; border: 0; border-radius: 10px; padding: 12px; font-size: 16px; font-weight: 700; cursor: pointer; }
   .sheet .close.alt { background: #eee; color: #333; margin-top: 8px; }
@@ -50,6 +50,13 @@
     <span style="color:#666; font-size:14px;">삼성 브라우저·네이버 앱 등 다른 브라우저로 여신 분은 메뉴에서 <b>"홈 화면에 추가"</b>, <b>"앱스 화면에 추가"</b>, <b>"바로가기"</b> 같은 항목을 찾으세요. 브라우저마다 이름과 위치가 조금씩 달라요.</span><br><br>
     이렇게 하면 휴대폰 첫 화면에 '낙동 파크골프' 버튼이 생겨요. 다음부터는 카톡에서 찾지 말고 그 버튼을 누르세요.<br>
     ⚠️ 카톡 안에서 열었을 때는 이 방법이 안 돼요. 링크를 사파리/크롬으로 열어서 해주세요.
+    <div style="margin-top:14px; padding:12px; background:#f2f7f2; border-radius:10px;">
+      <b>사이트 주소 복사하기</b><br>
+      <span style="font-size:14px; color:#555;">카톡에서 열었으면, 아래 버튼으로 주소를 복사해서 사파리나 크롬에 붙여넣어 여세요.</span>
+      <button class="close" id="copy-link-btn" style="background:#0b6e2f;" onclick="copySiteLink()">🔗 링크 복사하기</button>
+      <input id="copy-fallback" readonly value="https://kyuyoungbae-nist.github.io/nakdong-parkgolf/" style="display:none; width:100%; margin-top:8px; padding:10px; font-size:14px; box-sizing:border-box;" onclick="this.select()">
+      <div id="copy-fallback-hint" style="display:none; font-size:14px; color:#555; margin-top:4px;">위 주소를 길게 눌러서 복사하세요.</div>
+    </div>
     <button class="close" onclick="document.getElementById('help').classList.remove('open')">닫기</button>
     <button class="close alt" id="help-dismiss" onclick="askDismiss()">다음부터 이 버튼 안 보기</button>
     <div id="dismiss-confirm" style="display:none; margin-top:12px;">
@@ -71,6 +78,33 @@
     l.style.opacity = '0';
     l.style.pointerEvents = 'none';
     setTimeout(function() { l.style.display = 'none'; }, 400);
+  }
+  function copySiteLink() {
+    var url = 'https://kyuyoungbae-nist.github.io/nakdong-parkgolf/';
+    var btn = document.getElementById('copy-link-btn');
+    function done() {
+      if (!btn) return;
+      btn.textContent = '✓ 복사됐어요';
+      setTimeout(function() { btn.textContent = '🔗 링크 복사하기'; }, 2000);
+    }
+    function legacy() {
+      var ta = document.createElement('textarea');
+      ta.value = url;
+      ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      if (ok) { done(); return; }
+      var f = document.getElementById('copy-fallback');
+      var h = document.getElementById('copy-fallback-hint');
+      if (f) { f.style.display = 'block'; f.select(); }
+      if (h) h.style.display = 'block';
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(done).catch(legacy);
+    } else { legacy(); }
   }
   function openHelp() {
     cancelDismiss();
